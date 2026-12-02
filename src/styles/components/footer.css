@@ -111,10 +111,36 @@
   .footer__legal a:hover {
     color: var(--color-brand-yellow);
   }
+  @media (max-width: 767px) {
+  }
 
   @media (max-width: 900px) {
     .footer__grid {
       grid-template-columns: 1fr;
+    }
+    .contact {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap; /* wraps neatly on narrow screens */
+      align-items: center;
+      justify-content: center;
+      gap: auto;
+      font-size: var(--type-size-body);
+    }
+    .contact li {
+      justify-content: center;
+    }
+    .footer__left {
+      gap: 1.5rem;
+    }
+    .footer {
+      padding-top: 10%;
+    }
+    .footer .btn--yellow {
+      display: block;
+      width: 100%;
+      box-sizing: border-box; /* keeps padding/borders inside the container width */
+      border-radius: 0.5rem;
     }
   }
 }

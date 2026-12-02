@@ -32,4 +32,24 @@
     line-height: 1.1;
     white-space: nowrap;
   }
+
+  @media (max-width: 900px) {
+    .logo__word {
+      font-size: var(--type-size-hero);
+    }
+    .logo {
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .logo__word {
+      font-size: clamp(1.25rem, 8vw, 2rem);
+    }
+    .logo {
+      align-items: center;
+      justify-content: center;
+    }
+  }
 }

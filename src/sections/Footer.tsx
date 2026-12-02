@@ -25,12 +25,12 @@ export function Footer() {
         <div className="footer__left">
           <ul className="contact">
             <li>
-              <Mail size={18} aria-hidden="true" />
-              <a href={`mailto:${INFO.email}`}>{INFO.email}</a>
-            </li>
-            <li>
               <Phone size={18} aria-hidden="true" />
               <a href={`tel:${INFO.phone.replace(/\D/g, "")}`}>{INFO.phone}</a>
+            </li>
+            <li>
+              <Mail size={18} aria-hidden="true" />
+              <a href={`mailto:${INFO.email}`}>{INFO.email}</a>
             </li>
             <li>
               <Facebook size={18} aria-hidden="true" />
@@ -69,8 +69,8 @@ export function Footer() {
         </form>
       </div>
       <p className="footer__legal">
-        <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp; © 2026
-        Golden Flavors. All rights reserved. &nbsp;|&nbsp; Design & Developed by{" "}
+        <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp; © 2026 Golden
+        Flavors. All rights reserved. &nbsp;|&nbsp; Design & Developed by{" "}
         <a
           href="https://touxlor.com/"
           target="_blank"
