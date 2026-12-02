@@ -66,7 +66,6 @@
     object-fit: contain; /* was cover: contain keeps the whole sushi visible */
     margin-right: calc(var(--page-pad) * -1);
   }
-
   @media (max-width: 900px) {
     .hero {
       grid-template-columns: 1fr;
@@ -83,6 +82,80 @@
       justify-self: stretch;
       width: auto;
       margin: 2rem calc(var(--page-pad) * -1) 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      align-content: center;
+      min-height: 0;
+      padding: 88px 20px clamp(160px, 46vw, 180px);
+    }
+
+    .hero__left_content {
+      position: relative;
+      z-index: 2;
+      margin-top: 3rem;
+      margin-bottom: 0rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2.2rem, 9.75vw, 2.5rem);
+      line-height: 1.05;
+    }
+
+    .hero__sub {
+      margin: 1rem 0 1.5rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .hero__cta {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+    }
+
+    .hero__cta .btn {
+      width: 100%;
+      min-height: 3.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero__cta .btn--ghost {
+      background-color: var(--color-neutral-white);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding-inline: 1.625rem;
+    }
+
+    .hero__right_content {
+      position: absolute;
+      z-index: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      left: -20px;
+      right: -20px;
+      bottom: 0;
+      height: clamp(250px, 80vw, 290px);
+    }
+
+    .hero .bg_circle {
+      z-index: 0;
+      top: auto;
+      right: 0%;
+      bottom: 0;
+      width: 132%;
+      aspect-ratio: auto;
+    }
+
+    .hero__img {
+      z-index: 1;
+      justify-self: auto;
+      width: min(86%, 340px);
+      aspect-ratio: auto;
+      margin: 0rem;
+      transform: translate(20%, 25%) rotate(-4deg);
     }
   }
 }
