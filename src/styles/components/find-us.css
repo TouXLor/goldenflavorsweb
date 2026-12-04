@@ -1,13 +1,14 @@
 @layer components {
   .find {
+    --find-space: var(--space-5);
     display: grid;
-    gap: 3rem;
-    padding: 4.5rem var(--page-pad) 2.5rem;
+    gap: var(--find-space);
+    padding: var(--space-16) var(--page-pad) var(--space-10);
   }
 
   .find__top {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--find-space);
   }
 
   .find__heading {
@@ -15,120 +16,343 @@
     color: var(--color-brand-navy);
   }
 
-  /* Make both columns in the row stretch to the same height */
   .find__row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: 1fr;
+    gap: var(--find-space);
     align-items: stretch;
   }
 
+  .find__top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .find__module {
+    width: 100%;
+    max-width: 760px;
+  }
+
   .find__card {
-    background: var(--color-brand-yellow);
-    border-radius: 0.75rem;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-    height: 100%; /* Fill the stretched row height */
+    min-height: 20rem;
     box-sizing: border-box;
-    box-shadow: 4px 4px 0 var(--color-brand-navy);
+    display: grid;
+    align-content: start;
+    gap: var(--find-space);
+    padding: clamp(var(--space-5), 4vw, var(--space-10));
+    background: var(--color-brand-yellow);
+    color: var(--color-brand-navy);
+    border-radius: 0.75rem 0.75rem 0 0;
+    box-shadow: 5px 5px 0 var(--color-brand-navy);
   }
 
   .find__date {
     margin: 0;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    font-weight: var(--font-weight-extrabold);
+    font-size: var(--type-size-small);
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--letter-spacing-caps);
+    text-transform: uppercase;
   }
 
-  .find__message,
-  .find__closed p {
+  .find__today,
+  .find__closed,
+  .find__empty,
+  .find__loading {
+    min-height: 8.5rem;
+  }
+
+  .find__today,
+  .find__closed,
+  .find__empty {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .find__today h3,
+  .find__closed h3,
+  .find__empty h3 {
+    margin: 0;
+    color: var(--color-brand-navy);
+    font-size: clamp(2rem, 9vw, 3.25rem);
+    line-height: var(--line-height-tight);
+  }
+
+  .find__empty h3 {
+    font-size: clamp(1.75rem, 8vw, 2.75rem);
+  }
+
+  .find__empty p,
+  .find__closed p,
+  .find__today p {
     margin: 0;
   }
 
-  .find__closed {
-    display: grid;
-    gap: 0.75rem;
+  .find__hours {
+    font-size: var(--type-size-lead);
+    font-weight: var(--font-weight-bold);
   }
 
-  .find__next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-  }
-
-  .find__socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .find__social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.625rem;
+  .find__live-status {
+    display: inline-block;
+    width: fit-content;
+    margin-top: var(--space-2) !important;
+    padding: 0.25rem 0.65rem;
     background: var(--color-brand-navy);
-    color: var(--color-brand-yellow);
-    transition: transform var(--motion-duration-base)
-      var(--motion-ease-standard);
+    color: var(--color-neutral-white);
+    border-radius: var(--radius-pill);
+    font-size: var(--type-size-small);
+    font-weight: var(--font-weight-extrabold);
   }
 
-  .find__social-link:hover {
-    transform: translateY(-2px);
+  .find__directions {
+    width: 100%;
+    min-height: 48px;
+    box-shadow: 4px 4px 0 var(--color-brand-brown);
   }
 
-  .find__social-link:focus-visible {
+  .find__directions:hover,
+  .find__directions:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-brand-brown);
+  }
+
+  .find__directions:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-brand-brown);
+  }
+
+  .find__directions:focus-visible,
+  .find__contact a:focus-visible {
     outline: 3px solid var(--color-brand-navy);
     outline-offset: 3px;
   }
 
-  .find__card dl {
-    display: grid;
-    gap: 0.625rem;
+  .find__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
   }
 
-  .find__card dt {
+  .find__actions {
+    display: grid;
+    gap: var(--find-space);
+  }
+
+  .find__contact a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-brand-navy);
     font-weight: var(--font-weight-extrabold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
   }
 
-  .find__card dd {
-    font-size: 1.05rem;
-  }
-
-  .find__card dl > div {
+  .find__loading {
     display: grid;
-    gap: 0.125rem;
+    align-content: start;
+    gap: var(--space-3);
   }
 
-  /* Ensure wrappers and images fill the available height cleanly */
+  .find__skeleton {
+    background: var(--color-brand-peach);
+    border-radius: var(--radius-sm);
+  }
+
+  .find__skeleton--title {
+    width: 82%;
+    height: 3.25rem;
+  }
+
+  .find__skeleton--hours {
+    width: 48%;
+    height: 1.25rem;
+  }
+
+  .find__upcoming {
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    gap: 0;
+    padding: var(--space-5);
+    background: var(--color-brand-navy);
+    color: var(--color-neutral-white);
+    border-radius: 0 0 0.75rem 0.75rem;
+    box-shadow: 5px 5px 0 var(--color-brand-yellow);
+  }
+
+  .find__upcoming-message {
+    margin: var(--space-4) 0 0;
+  }
+
+  .find__upcoming-heading {
+    margin: 0 0 var(--space-4);
+    color: var(--color-brand-yellow);
+  }
+
+  .find__upcoming-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .find__upcoming-item {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 350ms ease;
+  }
+
+  .find__upcoming-item.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  .find__upcoming-collapse {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 350ms;
+  }
+
+  .find__upcoming-item.is-open .find__upcoming-collapse {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .find__upcoming-row {
+    display: grid;
+    grid-template-columns: 3.75rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .find__upcoming-item:not(:first-child) .find__upcoming-row {
+    padding-top: var(--space-3);
+  }
+
+  .find__upcoming-date {
+    min-height: 4.25rem;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: var(--space-2);
+    background: var(--color-brand-yellow);
+    color: var(--color-brand-navy);
+    border-radius: 0.625rem;
+    line-height: 1;
+  }
+
+  .find__upcoming-date span,
+  .find__upcoming-date strong {
+    text-transform: uppercase;
+  }
+
+  .find__upcoming-date span {
+    font-size: var(--type-size-caption);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .find__upcoming-date strong {
+    font-size: 1.35rem;
+  }
+
+  .find__upcoming-details {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .find__upcoming-location,
+  .find__upcoming-hours {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .find__upcoming-location {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .find__upcoming-location svg,
+  .find__upcoming-hours svg {
+    flex-shrink: 0;
+  }
+
+  .find__upcoming-hours {
+    color: var(--color-neutral-white);
+    font-size: var(--type-size-small);
+  }
+
+  .find__more {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    color: var(--color-brand-yellow);
+    border: 2px solid var(--color-brand-yellow);
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-weight: var(--font-weight-extrabold);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--color-brand-yellow);
+    transition:
+      transform var(--motion-duration-base) var(--motion-ease-standard),
+      background-color var(--motion-duration-base) var(--motion-ease-standard),
+      color var(--motion-duration-base) var(--motion-ease-standard),
+      box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+  }
+
+  .find__more:hover,
+  .find__more:focus-visible {
+    transform: translate(2px, 2px);
+    background: var(--color-brand-yellow);
+    color: var(--color-brand-navy);
+    box-shadow: 2px 2px 0 var(--color-brand-yellow);
+  }
+
+  .find__more:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-brand-yellow);
+  }
+
+  .find__more:focus-visible {
+    outline: 3px solid var(--color-brand-yellow);
+    outline-offset: 3px;
+  }
+
   .find__right-container,
   .find__left-container {
     display: flex;
     flex-direction: column;
     height: 100%;
   }
+
   .find__left-container {
-    align-items: center; /* Centers horizontally in a column layout */
-    justify-content: center; /* Centers vertically */
+    align-items: center;
+    justify-content: center;
   }
 
   .find__img2 {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Crops nicely to fill the container dimensions */
+    object-fit: cover;
     border-radius: 1.125rem;
   }
 
   .arrow {
     width: 100%;
-    /* Minimum size is 280px, ideal size is 50% of the screen, maximum size is 600px */
     max-width: clamp(280px, 50vw, 600px);
     height: auto;
   }
+
   .arrow text {
     font-family: "Caveat", cursive;
     font-size: 26px;
@@ -151,157 +375,71 @@
     justify-self: end;
   }
 
-  @media (max-width: 900px) {
-    .find {
-      grid-template-columns: 1fr;
+  @media (max-width: 767px) {
+    .find__upcoming--empty {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .find__module {
+      max-width: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: clamp(var(--space-10), 4vw, 3rem);
+      padding: 0 5px 5px 0;
     }
 
+    .find__card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.75rem;
+    }
+
+    .find__actions {
+      margin-top: auto;
+    }
+
+    .find__upcoming {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.75rem;
+      box-shadow: 5px 5px 0 var(--color-brand-yellow);
+    }
+  }
+
+  @media (min-width: 901px) {
+    .find {
+      --find-space: var(--space-8);
+    }
+
+    .find__row:not(.find__top-row) {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+  }
+
+  @media (max-width: 900px) {
     .find__img2 {
       border-radius: 18px;
     }
   }
 
-  /* Right column of Row 1 now holds the schedule */
-  .find__right-container--schedule {
-    display: flex;
-    align-items: stretch;
-  }
+  @media (prefers-reduced-motion: reduce) {
+    .find__directions {
+      transition: none;
+    }
 
-  .schedule {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    width: 100%;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-    background: var(--color-brand-navy);
-    color: #fff;
-    border-radius: 20px;
-    box-shadow: 4px 4px 0 var(--color-brand-yellow);
-  }
+    .find__upcoming-item,
+    .find__more {
+      transition: none;
+    }
 
-  .schedule .spaced {
-    margin: 0;
-    color: var(--color-brand-yellow);
-  }
-
-  .schedule__message {
-    margin: 0;
-  }
-
-  .schedule__list {
-    display: grid;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .schedule__item {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 2px solid transparent;
-    border-radius: 14px;
-  }
-
-  /* Calendar tile */
-  .schedule__date {
-    display: grid;
-    justify-items: center;
-    min-width: 3.75rem;
-    padding: 0.45rem 0.5rem;
-    background: var(--sch-yellow);
-    color: var(--sch-navy);
-    border-radius: 10px;
-    line-height: 1.05;
-    text-align: center;
-  }
-
-  .schedule__weekday,
-  .schedule__month {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .schedule__day {
-    font-size: 1.5rem;
-    font-weight: 800;
-  }
-
-  .schedule__details {
-    display: grid;
-    gap: 0.25rem;
-    min-width: 0; /* long locations wrap instead of overflowing */
-  }
-
-  .schedule__location,
-  .schedule__hours {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.4rem;
-    margin: 0;
-  }
-
-  .schedule__location {
-    font-weight: 700;
-  }
-
-  .schedule__hours {
-    font-size: 0.95rem;
-    opacity: 0.85;
-  }
-
-  .schedule__location svg,
-  .schedule__hours svg {
-    flex-shrink: 0;
-    margin-top: 0.2em;
-  }
-
-  .schedule__closed {
-    margin: 0;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  /* Tags */
-  .schedule__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .schedule__tag {
-    padding: 0.1rem 0.6rem;
-    background: var(--sch-yellow);
-    color: var(--sch-navy);
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .schedule__tag--alert {
-    background: #fff;
-  }
-
-  /* States */
-  .schedule__item.is-today {
-    background: rgba(255, 191, 0, 0.15);
-    border-color: var(--sch-yellow);
-  }
-
-  .schedule__item.is-closed {
-    opacity: 0.6;
-  }
-
-  .schedule__item.is-closed .schedule__date {
-    background: var(--sch-grey);
+    .find__upcoming-collapse {
+      transition: none;
+    }
   }
 }
