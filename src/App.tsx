@@ -15,8 +15,11 @@ import PrivacyPolicy from "./privacyPolicy";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
+const PRIVACY_PATH = `${BASE_PATH}/privacy`;
+
 export default function App() {
-  if (window.location.pathname.replace(/\/+$/, "") === "/privacy") {
+  if (window.location.pathname.replace(/\/+$/, "") === PRIVACY_PATH) {
     return (
       <>
         <Nav isHomePage={false} />

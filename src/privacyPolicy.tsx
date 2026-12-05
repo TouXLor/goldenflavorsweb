@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
         <header>
           <h1 className="menu__hook">Privacy Policy</h1>
           <p>
-            <strong>Effective date:</strong> November 22, 2026
+            <strong>Effective date:</strong> December 4, 2026
           </p>
           <p>
             Golden Flavors is a food truck based in Milwaukee, Wisconsin. This
@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
           <ul>
             <li>Your full name</li>
             <li>Your email address</li>
-            <li>Your phone number</li>
+            <li>The message you write</li>
           </ul>
           <p>
             We only collect what you choose to send us through the form. We
@@ -53,10 +53,10 @@ export default function PrivacyPolicy() {
           <h3>Sharing Your Information</h3>
           <p>We do not sell, rent, or trade your personal information.</p>
           <p>
-            We may use trusted service providers to run our website and receive
-            form messages, such as our website host and email service. They only
-            handle your information to help us operate the site and are not
-            allowed to use it for their own purposes.
+            When you submit the contact form, your message is delivered to us
+            through EmailJS, a third-party email service, and is received in our
+            Gmail inbox. These providers process your information only to
+            deliver and store the message for us.
           </p>
           <p>We may also share information if the law requires it.</p>
         </section>
@@ -110,7 +110,7 @@ export default function PrivacyPolicy() {
           </p>
         </section>
 
-        <a href="/" className="btn btn--yellow">
+        <a href={import.meta.env.BASE_URL} className="btn btn--yellow">
           Back to home
         </a>
       </article>

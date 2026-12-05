@@ -1,6 +1,6 @@
 export const INFO = {
   address: "12345 W Testing Ave, Milwaukee WI",
-  email: "goldenflavor117@gmail.com",
+  email: "goldenflavors117@gmail.com",
   phone: "(414) 617-9144",
   facebook: "https://www.facebook.com/profile.php?id=61582021637238",
 };
