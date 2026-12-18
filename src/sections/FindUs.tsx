@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown, Clock, MapPin, Navigation } from "lucide-react";
-import { INFO } from "../data/info";
 import { getSiteImage } from "../data/images";
 import { useSchedule } from "../utils/useSchedule";
+import { scrollToId } from "../utils/scroll";
 import {
   buildDirectionsUrl,
   getActiveStop,
@@ -285,14 +285,22 @@ export function FindUs() {
 
                 <nav className="find__contact" aria-label="Contact us">
                   <a
-                    href={`tel:${INFO.phone.replace(/\D/g, "")}`}
-                    aria-label={`Call us at ${INFO.phone}`}
+                    href="#contact"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      scrollToId("contact");
+                    }}
+                    aria-label="View phone contact details"
                   >
                     Call us
                   </a>
                   <a
-                    href={`mailto:${INFO.email}`}
-                    aria-label={`Email us at ${INFO.email}`}
+                    href="#contact"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      scrollToId("contact");
+                    }}
+                    aria-label="View email contact details"
                   >
                     Email us
                   </a>
